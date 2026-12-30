@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Charactersページ＆画像拡大モーダル用CSS
+   ========================================================================== */
+
+/* --- キャラクター選択丸アイコンバー --- */
+.char-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  margin-bottom: 16px;
+  min-height: 68px;
+}
+
+.char-selector__track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px;
+  flex: 1;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.char-selector__track::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* 丸いキャラクターアイコンボタン */
+.char-icon-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-round);
+  border: 2px solid var(--color-border);
+  background-color: var(--color-white);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  margin-left: 2px;
+  /* padding: 2px; */
+}
+
+.char-icon-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-round);
+}
+
+/* ホバー中のキャラクターアイコン */
+.char-icon-btn:hover {
+  transform: scale(1.1);
+}
+
+/* 選択中のキャラクターアイコン */
+.char-icon-btn.is-active {
+  transform: scale(1.1);
+  background-color: var(--color-bg-breadcrumb);
+}
+
+/* 画面幅を超えたときに出現する左右三角ボタン（◁ ▷） */
+.char-selector__arrow {
+  display: none;
+  color: var(--color-main-blue);
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 4px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.char-selector__arrow.is-visible {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Profileタブ内のレイアウト --- */
+.profile-panel {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ベース画像 */
+.profile-panel__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 左上に重ねるテキスト要素群 */
+.profile-panel__overlay {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+/* キャラクタータイトル */
+.profile-panel__name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-main-blue);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+/* キャラクタータイトル下 */
+.profile-panel__underline {
+  width: 52%;
+  height: 8px;
+  background-color: var(--color-accent-pink);
+  margin-top: 4px;
+  margin-bottom: 24px;
+}
+
+/* キャラクターテキストエリア */
+.profile-panel__desc {
+  max-width: 56%;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 2;
+  color: var(--color-text-main);
+  white-space: pre-line;
+}
+
+
+/* ==========================================================================
+   画像拡大モーダル（Characters / Works 共通）
+   ========================================================================== */
+.image-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.image-modal.is-open {
+  display: flex;
+}
+
+.image-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(220, 232, 252, 0.92); /* 世界観に合わせた薄い水色の半透明背景 */
+}
+
+.image-modal__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--app-max-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 閉じるボタン（×） */
+.image-modal__close {
+  align-self: flex-end;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-main-blue);
+  padding: 4px 12px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+/* 画像と左右矢印の並び */
+.image-modal__viewer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.image-modal__nav {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-main-blue);
+  padding: 12px 6px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.image-modal__img-wrap {
+  flex: 1;
+  background-color: var(--color-white);
+  border: 2px solid var(--color-border);
+  box-shadow: 6px 6px 0 var(--color-main-blue);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-modal__img-wrap img {
+  max-height: 65vh;
+  width: auto;
+  object-fit: contain;
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mochi Jelly | Portfolio</title>
+
+  <!-- 共通CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/common.css">
+  <!-- Homeページ固有CSS -->
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+
+  <!-- スマホ基準・PC中央寄せコンテナ -->
+  <div class="app-container home-container">
+
+    <!-- 共通ヘッダー -->
+    <header class="header">
+      <div class="header__title-bar">
+        <h1 class="header__title">Mochi Jelly</h1>
+      </div>
+
+      <!-- 開閉式ナビゲーションメニュー（初期状態は非表示） -->
+      <nav class="header__nav" id="js-global-nav" aria-label="グローバルナビゲーション">
+        <ul class="header__nav-list">
+          <li><a href="index.html" class="header__nav-link hover-underline">Home</a></li>
+          <li><a href="characters.html" class="header__nav-link hover-underline">Characters</a></li>
+          <li><a href="works.html" class="header__nav-link hover-underline">Works</a></li>
+          <li><a href="contact.html" class="header__nav-link hover-underline">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- パンくずリストバー -->
+      <div class="breadcrumb-bar">
+        <ol class="breadcrumb-bar__list">
+          <li>Home</li>
+        </ol>
+        <button type="button" class="breadcrumb-bar__toggle hover-underline" id="js-nav-toggle" aria-expanded="false" aria-controls="js-global-nav" aria-label="メニューを開閉">
+          ▽
+        </button>
+      </div>
+    </header>
+
+    <!-- メインビジュアル＆クリッカブルエリア -->
+    <main class="home-main">
+      <div class="home-visual">
+
+        <!-- 部屋のアイソメトリックイラスト -->
+        <img src="images/home/room.gif" alt="Mochi Jellyの部屋イラスト" class="home-visual__img">
+
+        <!-- ==================================================================
+             クリック領域定義用SVGオーバーレイ（イラスト側の当たり判定）
+             ================================================================== -->
+        <svg class="home-visual__overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="メニューリンク">
+
+          <!-- 1. Characters へのリンク（右上のキャラクター2人周辺） -->
+          <a href="characters.html" class="home-link-group" aria-label="Charactersページへ移動">
+            <polygon points="540,230 600,230 730,300 745,620 500,520" class="home-hit-area" />
+          </a>
+
+          <!-- 2. Works へのリンク（左下のテレビ周辺） -->
+          <a href="works.html" class="home-link-group" aria-label="Worksページへ移動">
+            <polygon points="117,502 298,502 298,764 117,764" class="home-hit-area" />
+          </a>
+
+          <!-- 3. Contact へのリンク（右下のソファ・PC周辺） -->
+          <a href="contact.html" class="home-link-group" aria-label="Contactページへ移動">
+            <polygon points="800,355 970,355 970,592 800,592" class="home-hit-area" />
+          </a>
+
+        </svg>
+
+        <!-- ==================================================================
+             CSS吹き出し（黄緑背景＋青枠＋斜めの引き出し線）
+             ================================================================== -->
+        <a href="characters.html" class="speech-bubble speech-bubble--characters hover-underline">Characters</a>
+        <a href="works.html" class="speech-bubble speech-bubble--works hover-underline">Works</a>
+        <a href="contact.html" class="speech-bubble speech-bubble--contact hover-underline">Contact</a>
+
+      </div>
+    </main>
+
+    <!-- 共通フッター -->
+    <footer class="footer">
+      <p>&copy; 2026 Mochi Jelly</p>
+    </footer>
+
+  </div>
+
+  <!-- 共通JS -->
+  <script src="js/common.js"></script>
+</body>
+</html>

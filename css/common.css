@@ -1,0 +1,279 @@
+/* ==========================================================================
+   共通パーツCSS（全ページ共通のレイアウト・UIコンポーネント）
+   ========================================================================== */
+
+/* --- 全体レイアウト（モバイルファースト＆PC中央寄せ） --- */
+body {
+  background-color: var(--color-bg-outer); /* PC閲覧時の左右余白の色 */
+  color: var(--color-text-main);
+  font-family: var(--font-family-base);
+}
+
+.app-container {
+  max-width: var(--app-max-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--color-bg-page);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 20px rgba(79, 134, 247, 0.15);
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- 共通ホバー挙動（文字と同色のアンダーライン） --- */
+.hover-underline:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* --- ヘッダー・パンくずリスト・アコーディオンメニュー --- */
+.header {
+  width: 100%;
+}
+
+.header__title-bar {
+  background-color: var(--color-main-blue);
+  color: var(--color-white);
+  padding: 20px;
+  padding-top: 64px;
+  padding-left: 34px;
+}
+
+.header__title {
+  font-family: var(--font-family-en);
+  font-size: 2.2rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+}
+
+/* 展開式グローバルナビゲーション（初期状態は非表示） */
+.header__nav {
+  background-color: var(--color-pale-blue);
+  /* border-bottom: 2px solid var(--color-white); */
+  display: none;
+  padding: 12px 20px;
+}
+
+.header__nav.is-open {
+  display: block;
+}
+
+.header__nav-list {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header__nav-link {
+  font-family: var(--font-family-en);
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  color: var(--color-white);
+}
+
+/* パンくずリストバー */
+.breadcrumb-bar {
+  background-color: var(--color-bg-breadcrumb);
+  padding: 8px 20px;
+  padding-left: 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-family-en);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.breadcrumb-bar__list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumb-bar__toggle {
+  color: var(--color-main-blue);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+}
+
+/* --- フォルダ型UIコンテナ（タブ＋本体枠） --- */
+.folder-wrapper {
+  width: 100%;
+  margin-top: 8px;
+  padding-right: var(--folder-shadow-offset); /* 右側の青い影のスペース確保 */
+  padding-bottom: var(--folder-shadow-offset); /* 下側の青い影のスペース確保 */
+}
+
+/* タブエリア（最大4つまで横並び対応） */
+.folder-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0px;
+  padding-right: 16px; /* 右端に少し余白を残してフォルダ感を出す */
+}
+
+.folder-tab {
+  flex: 1;
+  max-width: 28%; /* タブが1〜2個でも横長になりすぎないよう制限 */
+  background-color: var(--color-main-blue);
+  color: var(--color-white);
+  font-family: var(--font-family-en);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+  padding: 8px 4px 6px;
+  border: 2px solid var(--color-border);
+  border-bottom: none;
+  border-radius: var(--radius-tab) var(--radius-tab) 0 0;
+  position: relative;
+  top: 2px; /* 下枠線と重ねるため */
+  z-index: 1;
+}
+
+/* 選択中のタブ */
+.folder-tab.is-active {
+  background-color: var(--color-bg-breadcrumb);
+  color: var(--color-main-blue);
+  z-index: 3; /* 本体枠の上枠線より手前に表示して一体化させる */
+}
+
+/* フォルダ本体カード（青いドロップシャドウ付き） */
+.folder-body {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-border);
+  box-shadow: var(--folder-shadow-offset) var(--folder-shadow-offset) 0 var(--color-main-blue);
+  position: relative;
+  z-index: 2;
+  min-height: 360px;
+  border-radius: 0 var(--radius-tab) var(--radius-tab) var(--radius-tab);
+}
+
+/* タブの切り替え対象パネル */
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+/* --- 3×3グリッド＆レトロOS風カスタムスクロールバー --- */
+.grid-scroll-container {
+  display: flex;
+  padding: 10px;
+  gap: 8px;
+}
+
+/* 実際のスクロール領域（ブラウザ標準スクロールバーは非表示にする） */
+.grid-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox用 */
+  -ms-overflow-style: none; /* IE/Edge用 */
+}
+
+.grid-scroll-area::-webkit-scrollbar {
+  display: none; /* Chrome/Safari用 */
+}
+
+/* 3列グリッド */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.gallery-grid__item {
+  aspect-ratio: 1 / 1;
+  border: 1.5px solid var(--color-border);
+  overflow: hidden;
+  background-color: var(--color-white);
+  display: block;
+  width: 100%;
+}
+
+.gallery-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 右端のレトロOS風カスタムスクロールバー */
+.custom-scrollbar {
+  width: 18px;
+  border: 1.5px solid var(--color-accent-pink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-white);
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+
+.custom-scrollbar__btn {
+  width: 100%;
+  height: 18px;
+  background-color: var(--color-accent-pink);
+  color: var(--color-white);
+  font-size: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.custom-scrollbar__track {
+  flex: 1;
+  position: relative;
+  background-color: var(--color-bg-breadcrumb);
+  border-top: 1.5px solid var(--color-accent-pink);
+  border-bottom: 1.5px solid var(--color-accent-pink);
+}
+
+.custom-scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background-color: var(--color-bg-pink);
+  transition: top 0.05s linear;
+  cursor: grab;
+}
+
+.custom-scrollbar__thumb:active,
+.custom-scrollbar__thumb.is-dragging {
+  cursor: grabbing;
+}
+
+/* --- フッター --- */
+.footer {
+  background-color: var(--color-main-blue);
+  color: var(--color-white);
+  text-align: center;
+  padding: 20px 16px;
+  font-family: var(--font-family-en);
+  font-size: 0.85rem;
+  font-weight: 200;
+  margin-top: auto;
+}

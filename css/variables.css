@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Google Fonts の読み込み
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Yomogi&display=swap');
+
+/* ==========================================================================
+   CSS変数定義
+   ========================================================================== */
+
+:root {
+  /* --- カラーパレット --- */
+  --color-main-blue: #6294FE;        /* ヘッダー・フッター・枠線・非アクティブタブの青 */
+  --color-bg-page: #dce8fc;          /* スマホ画面内の薄い水色背景 */
+  --color-bg-outer: #c5d8f8;         /* PC閲覧時の左右余白の背景色 */
+  --color-accent-lime: #a4d65e;      /* アクティブタブ文字・スクロールバーの黄緑 */
+  --color-bg-breadcrumb: #E6FFD4;    /* パンくずリストバーの薄い黄緑背景 */
+  --color-accent-pink: #FF85CC;      /* 見出し下線などのピンク */
+  --color-bg-pink: #FFB0DD;          /* 見出し下線などのピンク */
+  --color-white: #ffffff;            /* カード背景・白文字 */
+  --color-text-main: #6294FE;        /* 基本の文字色（青） */
+  --color-border: #6294FE;           /* 枠線の色 */
+  --color-pale-blue: #94B3FB;
+
+  /* --- レイアウトサイズ --- */
+  --app-max-width: 480px;              /* PC表示時のスマホ画面コンテナの最大幅 */
+  --folder-shadow-offset: 8px;         /* フォルダ枠の青い立体影のズレ幅 */
+
+  /* --- フォント設定 --- */
+  --font-family-base: "Yomogi", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --font-family-en: "Montserrat", sans-serif;
+
+  /* --- 角丸設定 --- */
+  --radius-tab: 8px;                   /* タブ上部の角丸 */
+  --radius-round: 50%;                 /* 円形アイコン用 */
+}
