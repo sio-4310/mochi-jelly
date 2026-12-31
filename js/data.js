@@ -32,7 +32,6 @@ const SITE_DATA = {
             { src: "images/characters/jelly_look6.png", alt: "jelly_look6" },
             { src: "images/characters/jelly_look7.png", alt: "jelly_look7" },
             { src: "images/characters/jelly_look8.png", alt: "jelly_look8" },
-            { src: "images/characters/jelly_look9.png", alt: "jelly_look9" },
             { src: "images/characters/jelly_look9.png", alt: "jelly_look9" }
           ]
         }
