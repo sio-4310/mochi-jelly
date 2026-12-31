@@ -153,14 +153,19 @@ function renderGridContent(container, images) {
         <div class="gallery-grid"></div>
       </div>
       <div class="custom-scrollbar" aria-hidden="true">
-        <button type="button" class="custom-scrollbar__btn custom-scrollbar__btn--up">△</button>
+        <button type="button" class="custom-scrollbar__btn custom-scrollbar__btn--up">
+          <img src="images/common/icon_up_lime.png" alt="">
+        </button>
         <div class="custom-scrollbar__track">
           <div class="custom-scrollbar__thumb"></div>
         </div>
-        <button type="button" class="custom-scrollbar__btn custom-scrollbar__btn--down">▽</button>
+        <button type="button" class="custom-scrollbar__btn custom-scrollbar__btn--down">
+          <img src="images/common/icon_down_lime.png" alt="">
+        </button>
       </div>
     </div>
   `;
+
 
   const gridEl = container.querySelector(".gallery-grid");
 
@@ -243,11 +248,15 @@ function renderGridContent(container, images) {
         <div class="gallery-grid"></div>
       </div>
       <div class="custom-scrollbar" aria-hidden="true">
-        <button type="button" class="custom-scrollbar__btn custom-scrollbar__btn--up">△</button>
+        <button type="button" class="custom-scrollbar__btn custom-scrollbar__btn--up">
+          <img src="images/common/icon_up_lime.png" alt="">
+        </button>
         <div class="custom-scrollbar__track">
           <div class="custom-scrollbar__thumb"></div>
         </div>
-        <button type="button" class="custom-scrollbar__btn custom-scrollbar__btn--down">▽</button>
+        <button type="button" class="custom-scrollbar__btn custom-scrollbar__btn--down">
+          <img src="images/common/icon_down_lime.png" alt="">
+        </button>
       </div>
     </div>
   `;

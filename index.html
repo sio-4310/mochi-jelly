@@ -23,7 +23,7 @@
         <h1 class="header__title">Mochi Jelly</h1>
       </div>
 
-      <!-- 開閉式ナビゲーションメニュー（初期状態は非表示） -->
+      <!-- 開閉式ナビゲーションメニュー -->
       <nav class="header__nav" id="js-global-nav" aria-label="グローバルナビゲーション">
         <ul class="header__nav-list">
           <li><a href="index.html" class="header__nav-link hover-underline">Home</a></li>
@@ -38,8 +38,8 @@
         <ol class="breadcrumb-bar__list">
           <li>Home</li>
         </ol>
-        <button type="button" class="breadcrumb-bar__toggle hover-underline" id="js-nav-toggle" aria-expanded="false" aria-controls="js-global-nav" aria-label="メニューを開閉">
-          ▽
+        <button type="button" class="breadcrumb-bar__toggle" id="js-nav-toggle" aria-expanded="false" aria-controls="js-global-nav" aria-label="メニューを開閉">
+          <img src="images/common/icon_down_blue.png" alt="" id="js-nav-toggle-img">
         </button>
       </div>
     </header>
@@ -56,17 +56,17 @@
              ================================================================== -->
         <svg class="home-visual__overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="メニューリンク">
 
-          <!-- 1. Characters へのリンク（右上のキャラクター2人周辺） -->
+          <!-- 1. Characters -->
           <a href="characters.html" class="home-link-group" aria-label="Charactersページへ移動">
             <polygon points="540,230 600,230 730,300 745,620 500,520" class="home-hit-area" />
           </a>
 
-          <!-- 2. Works へのリンク（左下のテレビ周辺） -->
+          <!-- 2. Works -->
           <a href="works.html" class="home-link-group" aria-label="Worksページへ移動">
             <polygon points="117,502 298,502 298,764 117,764" class="home-hit-area" />
           </a>
 
-          <!-- 3. Contact へのリンク（右下のソファ・PC周辺） -->
+          <!-- 3. Contact -->
           <a href="contact.html" class="home-link-group" aria-label="Contactページへ移動">
             <polygon points="800,355 970,355 970,592 800,592" class="home-hit-area" />
           </a>

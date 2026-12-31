@@ -104,16 +104,25 @@ body {
   gap: 6px;
 }
 
+/* パンくずリスト右端の開閉ボタン */
 .breadcrumb-bar__toggle {
-  color: var(--color-main-blue);
-  font-size: 1.1rem;
-  line-height: 1;
   padding: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-style: normal;
+  border-bottom: 2px solid transparent;
 }
+
+.breadcrumb-bar__toggle img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+/* .breadcrumb-bar__toggle:hover {
+  border-bottom-color: var(--color-main-blue);
+} */
+
 
 /* --- フォルダ型UIコンテナ（タブ＋本体枠） --- */
 .folder-wrapper {
@@ -164,7 +173,6 @@ body {
   box-shadow: var(--folder-shadow-offset) var(--folder-shadow-offset) 0 var(--color-main-blue);
   position: relative;
   z-index: 2;
-  min-height: 360px;
   border-radius: 0 var(--radius-tab) var(--radius-tab) var(--radius-tab);
 }
 
@@ -205,7 +213,7 @@ body {
 
 .gallery-grid__item {
   aspect-ratio: 1 / 1;
-  border: 1.5px solid var(--color-border);
+  /* border: 1.5px solid var(--color-border); */
   overflow: hidden;
   background-color: var(--color-white);
   display: block;
@@ -230,16 +238,21 @@ body {
   border-radius: 3px;
 }
 
+/* カスタムスクロールバーの上下ボタン */
 .custom-scrollbar__btn {
   width: 100%;
   height: 18px;
   background-color: var(--color-accent-pink);
-  color: var(--color-white);
-  font-size: 0.65rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  line-height: 1;
+  padding: 2px;
+}
+
+.custom-scrollbar__btn img {
+  width: 9px;
+  height: 9px;
+  object-fit: contain;
 }
 
 .custom-scrollbar__track {

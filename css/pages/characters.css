@@ -60,15 +60,12 @@
   background-color: var(--color-bg-breadcrumb);
 }
 
-/* 画面幅を超えたときに出現する左右三角ボタン（◁ ▷） */
+/* キャラクター選択列の左右矢印ボタン */
 .char-selector__arrow {
   display: none;
-  color: var(--color-main-blue);
-  font-size: 1.4rem;
-  font-weight: 700;
   padding: 4px;
   flex-shrink: 0;
-  line-height: 1;
+  border-bottom: 2px solid transparent;
 }
 
 .char-selector__arrow.is-visible {
@@ -76,6 +73,16 @@
   align-items: center;
   justify-content: center;
 }
+
+.char-selector__arrow img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* .char-selector__arrow:hover {
+  border-bottom-color: var(--color-main-blue);
+} */
 
 /* --- Profileタブ内のレイアウト --- */
 .profile-panel {
@@ -157,7 +164,7 @@
 .image-modal__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(220, 232, 252, 0.92); /* 世界観に合わせた薄い水色の半透明背景 */
+  background-color: rgba(220, 232, 252, 0.92);
 }
 
 .image-modal__content {
@@ -170,16 +177,22 @@
   align-items: center;
 }
 
-/* 閉じるボタン（×） */
 .image-modal__close {
   align-self: flex-end;
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--color-main-blue);
-  padding: 4px 12px;
+  padding: 4px 8px;
   margin-bottom: 8px;
-  line-height: 1;
+  border-bottom: 2px solid transparent;
 }
+
+.image-modal__close img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* .image-modal__close:hover {
+  border-bottom-color: var(--color-main-blue);
+} */
 
 /* 画像と左右矢印の並び */
 .image-modal__viewer {
@@ -190,14 +203,22 @@
   gap: 8px;
 }
 
+/* 画像拡大モーダルの左右矢印ボタン */
 .image-modal__nav {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--color-main-blue);
-  padding: 12px 6px;
+  padding: 8px 4px;
   flex-shrink: 0;
-  line-height: 1;
+  border-bottom: 2px solid transparent;
 }
+
+.image-modal__nav img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* .image-modal__nav:hover {
+  border-bottom-color: var(--color-main-blue);
+} */
 
 .image-modal__img-wrap {
   flex: 1;

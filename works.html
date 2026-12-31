@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/common.css">
-  <!-- 画像拡大モーダル用CSS（Charactersページと共通） -->
+  <!-- 画像拡大モーダル用CSS -->
   <link rel="stylesheet" href="css/pages/characters.css">
   <!-- worksページ固有CSS -->
   <link rel="stylesheet" href="css/pages/works.css">
@@ -41,8 +41,8 @@
           <li aria-hidden="true">&gt;</li>
           <li>Works</li>
         </ol>
-        <button type="button" class="breadcrumb-bar__toggle hover-underline" id="js-nav-toggle" aria-expanded="false" aria-controls="js-global-nav" aria-label="メニューを開閉">
-          ▽
+        <button type="button" class="breadcrumb-bar__toggle" id="js-nav-toggle" aria-expanded="false" aria-controls="js-global-nav" aria-label="メニューを開閉">
+          <img src="images/common/icon_down_blue.png" alt="" id="js-nav-toggle-img">
         </button>
       </div>
     </header>
@@ -54,10 +54,10 @@
            フォルダ型UIコンテナ（タブ＋3×3グリッド一覧）
            ================================================================== -->
       <div class="folder-wrapper">
-        <!-- タブボタン列（js/data.js の works から最大4つまで自動生成） -->
+        <!-- タブボタン列 -->
         <div class="folder-tabs" id="js-works-tabs" role="tablist"></div>
 
-        <!-- フォルダ本体（3×3グリッド＋レトロOS風カスタムスクロールバー） -->
+        <!-- フォルダ本体 -->
         <div class="folder-body" id="js-works-body"></div>
       </div>
 
@@ -75,7 +75,7 @@
        ================================================================== -->
   <div class="image-modal" id="js-image-modal" role="dialog" aria-modal="true" aria-label="イラスト拡大表示">
     <div class="image-modal__overlay" id="js-modal-overlay"></div>
-    <div class="image-modal__content">
+    <!-- <div class="image-modal__content">
       <button type="button" class="image-modal__close hover-underline" id="js-modal-close" aria-label="閉じる">×</button>
       <div class="image-modal__viewer">
         <button type="button" class="image-modal__nav image-modal__nav--prev hover-underline" id="js-modal-prev" aria-label="前のイラスト">◁</button>
@@ -83,6 +83,22 @@
           <img src="" alt="" id="js-modal-img">
         </div>
         <button type="button" class="image-modal__nav image-modal__nav--next hover-underline" id="js-modal-next" aria-label="次のイラスト">▷</button>
+      </div>
+    </div> -->
+    <div class="image-modal__content">
+      <button type="button" class="image-modal__close" id="js-modal-close" aria-label="閉じる">
+        <img src="images/common/icon_close_blue.png" alt="">
+      </button>
+      <div class="image-modal__viewer">
+        <button type="button" class="image-modal__nav image-modal__nav--prev" id="js-modal-prev" aria-label="前のイラスト">
+          <img src="images/common/icon_left_blue.png" alt="">
+        </button>
+        <div class="image-modal__img-wrap">
+          <img src="" alt="" id="js-modal-img">
+        </div>
+        <button type="button" class="image-modal__nav image-modal__nav--next" id="js-modal-next" aria-label="次のイラスト">
+          <img src="images/common/icon_right_blue.png" alt="">
+        </button>
       </div>
     </div>
   </div>

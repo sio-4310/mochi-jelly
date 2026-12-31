@@ -39,8 +39,8 @@
           <li aria-hidden="true">&gt;</li>
           <li>Contact</li>
         </ol>
-        <button type="button" class="breadcrumb-bar__toggle hover-underline" id="js-nav-toggle" aria-expanded="false" aria-controls="js-global-nav" aria-label="メニューを開閉">
-          ▽
+        <button type="button" class="breadcrumb-bar__toggle" id="js-nav-toggle" aria-expanded="false" aria-controls="js-global-nav" aria-label="メニューを開閉">
+          <img src="images/common/icon_down_blue.png" alt="" id="js-nav-toggle-img">
         </button>
       </div>
     </header>
@@ -53,8 +53,7 @@
            ================================================================== -->
       <div class="folder-wrapper contact-folder">
 
-        <!-- 左上のアイコン付き小タブ（CSSで描画。画像に差し替えることも可能） -->
-        <!-- 左上の画像付き小タブ -->
+        <!-- タブ -->
         <div class="folder-tabs">
           <div class="folder-tab is-active contact-folder__tab" aria-hidden="true">
             <img src="images/contact/contact_tab.png" alt="mochi">
@@ -64,26 +63,27 @@
         <!-- フォルダ本体 -->
         <div class="folder-body contact-card">
 
-          <!-- 丸型プロフィールアイコン（画像ファイル名は後で差し替えてください） -->
+          <!-- プロフィールアイコン -->
           <div class="contact-card__avatar">
-            <img src="images/contact/mochi_icon.png" alt="もちゼリー プロフィールアイコン">
+            <img src="images/contact/mochi_icon.png" alt="">
           </div>
 
           <!-- 名前 -->
           <h2 class="contact-card__name">もちぜりー</h2>
 
-           <!-- 連絡先・SNSリンク一覧（縦並びボックス） -->
+           <!-- 連絡先・SNSリンク一覧 -->
           <div class="contact-list">
 
-            <!-- 1. メールアドレス（枠全体を mailto リンクにする場合） -->
-            <a href="mailto:xxxxx_xxx@gmail.com" class="contact-item">
+            <!-- 1. メールアドレス -->
+            <a href="#" id="js-email-link" class="contact-item">
               <span class="contact-item__icon">
                 <img src="images/contact/icon_mail.png" alt="">
               </span>
-              <span class="contact-item__text">lcaramel.0003@gmail.com</span>
+              <span class="contact-item__text" id="js-email-text">Loading...</span>
             </a>
 
-            <!-- 2. Xアカウント（枠全体をリンクにする） -->
+
+            <!-- 2. Xアカウント -->
             <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="contact-item">
               <span class="contact-item__icon">
                 <img src="images/contact/icon_x.png" alt="">
@@ -91,7 +91,7 @@
               <span class="contact-item__text">@mochi_jelly_789</span>
             </a>
 
-            <!-- 3. Portfolioサイト（枠全体をリンクにする） -->
+            <!-- 3. Portfolioサイト -->
             <a href="https://games-alchemist.com/creative_user/48166/" target="_blank" rel="noopener noreferrer" class="contact-item">
               <span class="contact-item__icon">
                 <img src="images/contact/icon_portfolio.png" alt="">
