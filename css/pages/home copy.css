@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Homeページ固有CSS（index.html）
+   ========================================================================== */
+
+.home-container {
+  justify-content: space-between;
+}
+
+.home-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  padding: 24px 0;
+}
+
+/* イラストとSVG・吹き出しを重ねる基準枠 */
+.home-visual {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+.home-visual__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* イラスト全体に重なる透明SVG */
+.home-visual__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+/* クリック判定エリア */
+.home-hit-area {
+  fill: transparent;
+  stroke: transparent;
+  cursor: pointer;
+  transition: fill 0.2s ease;
+}
+
+/* ホバー時 */
+/* .home-link-group:hover .home-hit-area {
+  fill: rgba(255, 255, 255, 0.705);
+} */
+
+/* ==========================================================================
+   吹き出し＋引き出し線のスタイル
+   ========================================================================== */
+.speech-bubble {
+  position: absolute;
+  background-color: var(--color-bg-breadcrumb);
+  color: var(--color-main-blue);
+  border: 2px solid var(--color-border);
+  border-radius: 5px;
+  /* padding: 16px 32px; */
+  padding-top: 4%;
+  height: 60px;
+  width: 150px;
+  text-align: center;
+  font-family: var(--font-family-en);
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.2;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.speech-bubble {
+  position: absolute;
+  color: var(--color-main-blue);
+  background-color: var(--color-bg-breadcrumb);
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  padding: 6px 18px;
+  padding-top: 4%;
+  font-family: var(--font-family-en);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+/* 吹き出しの内側を塗りつぶす蓋 */
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg-breadcrumb);
+  border-radius: 4px;
+  z-index: -1;
+}
+
+/* 引き出し線 */
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  background-color: var(--color-bg-breadcrumb);
+  border: 2px solid var(--color-border);
+  pointer-events: none;
+  z-index: -2;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  outline: 1px solid transparent;
+  will-change: transform;
+}
+
+/* --- 1. Characters 吹き出し --- */
+.speech-bubble--characters {
+  top: 2%;
+  right: 5%;
+}
+
+.speech-bubble--characters::after {
+  height: 70px;
+  top: calc(100% - 2px);
+  left: 18%;
+  border-top: none;
+  border-radius: 0 0 999px 999px;
+  transform-origin: top center;
+  transform: rotate(15deg) translateZ(0);
+}
+
+/* --- 2. Works 吹き出し --- */
+.speech-bubble--works {
+  bottom: 4%;
+  left: 6%;
+}
+
+.speech-bubble--works::after {
+  height: 58px;
+  bottom: calc(100% - 2px);
+  left: 18%;
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+  transform-origin: bottom center;
+  transform: rotate(15deg) translateZ(0);
+}
+
+/* --- 3. Contact 吹き出し --- */
+.speech-bubble--contact {
+  bottom: 0%;
+  right: 10%;
+}
+
+.speech-bubble--contact::after {
+  height: 146px;
+  bottom: calc(100% - 2px);
+  left: 78%;
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+  transform-origin: bottom center;
+  transform: rotate(15deg) translateZ(0);
+}

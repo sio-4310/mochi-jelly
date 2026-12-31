@@ -12,7 +12,9 @@ const SITE_DATA = {
       name: "ぜりーちゃん",
       icon: "images/characters/jelly_icon.png",
       fullImage: "images/characters/jelly_full.png",
-      description: "Jelly</br></br>義体に詰められたスライム。</br>無邪気で好奇心旺盛！</br>食べることが好き。</br>特に甘いものが大好き。",
+      star: "images/characters/jelly_star.png",
+      subname: "Jelly",
+      description: "義体に詰められたスライム。</br>無邪気で好奇心旺盛！</br>食べることが好き。</br>特に甘いものが大好き。",
       tabs: [
         {
           id: "profile",
@@ -42,7 +44,9 @@ const SITE_DATA = {
       name: "リゼノア",
       icon: "images/characters/lize_icon.png",
       fullImage: "images/characters/lize_full.png",
-      description: "Lizenoar Ravencrest</br></br>触角の生えた女の子。</br>ちょっぴりヤンデレ気味。</br>器用で魔法が得意。</br>ぜりーちゃんの餌付けが趣味。",
+      star: "images/characters/lize_star.png",
+      subname: "Lizenoar Ravencrest",
+      description: "触角の生えた女の子。</br>ちょっぴりヤンデレ気味。</br>器用で魔法が得意。</br>ぜりーちゃんの餌付けが趣味。",
       tabs: [
         {
           id: "profile",

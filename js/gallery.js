@@ -112,21 +112,26 @@ function initCharactersPage() {
     if (activeTab.type === "profile") {
       bodyContainer.innerHTML = `
         <div class="profile-panel" id="js-profile-panel">
-          <img src="${character.fullImage}" alt="${character.name}" class="profile-panel__bg-img">
-          <div class="profile-panel__overlay">
+          <!-- テキストエリア -->
+          <div class="profile-panel__text-area">
             <h2 class="profile-panel__name">${character.name}</h2>
-            <div class="profile-panel__underline" aria-hidden="true"></div>
+            <p class="profile-panel__subname">${character.subname}</p>
             <p class="profile-panel__desc">${character.description}</p>
           </div>
+
+          <!-- 星装飾 -->
+          <img src="${character.star}" alt="" class="profile-panel__stars" aria-hidden="true">
+
+          <!-- 立ち絵 -->
+          <img src="${character.fullImage}" alt="${character.name}" class="profile-panel__char-img">
         </div>
       `;
 
-      // Looksタブの3×3グリッドとまったく同じ高さ（正方形ベース）に揃える
+      // サイズ調整
       const profilePanel = document.getElementById("js-profile-panel");
       const adjustProfileHeight = () => {
         const bodyWidth = bodyContainer.clientWidth;
         if (bodyWidth > 0 && profilePanel) {
-          // Looksタブの計算式（スクロールバー幅18px + gap 8px を引いたグリッド幅 + 上下余白20px）に一致させる
           profilePanel.style.height = `${bodyWidth - 26}px`;
         }
       };
