@@ -191,7 +191,7 @@ function renderGridContent(container, images) {
 }
 
 /**
- * 画像拡大モーダルの制御（◁ ▷ ×）
+ * 画像拡大モーダルの制御（◁ ▷ ）
  */
 function initImageModal() {
   const modal = document.getElementById("js-image-modal");
@@ -204,8 +204,11 @@ function initImageModal() {
 
   const closeModal = () => modal.classList.remove("is-open");
 
-  closeBtn.addEventListener("click", closeModal);
-  overlay.addEventListener("click", closeModal);
+  // closeBtn.addEventListener("click", closeModal);
+  // overlay.addEventListener("click", closeModal);
+  if (overlay) {
+    overlay.addEventListener("click", closeModal);
+  }
 
   prevBtn.addEventListener("click", () => {
     const { images, currentIndex } = window.galleryModalState;
