@@ -113,26 +113,26 @@
 
 /* キャラクタータイトル */
 .profile-panel__name {
-  font-size: 1.45rem;
+  display: inline-block;
+  font-size: 1.6rem;
   font-weight: 800;
   color: var(--color-main-blue);
   line-height: 1.2;
   letter-spacing: 0.04em;
+  padding: 0 6px;
+  padding-bottom: 8px;
+  margin-bottom: 2px;
+  background: linear-gradient(transparent 60%, var(--color-pale-pink) 60%);
 }
 
-/* キャラクタータイトル下 */
 .profile-panel__underline {
-  width: 52%;
-  height: 8px;
-  background-color: var(--color-accent-pink);
-  margin-top: 4px;
-  margin-bottom: 24px;
+  display: none;
 }
 
 /* キャラクターテキストエリア */
 .profile-panel__desc {
   max-width: 56%;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
   line-height: 2;
   color: var(--color-text-main);
