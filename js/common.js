@@ -11,19 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
 /**
  * パンくずリスト右端の（▽ / △）ボタンによるナビゲーション開閉処理
  */
-// function initNavigationToggle() {
-//   const toggleBtn = document.getElementById("js-nav-toggle");
-//   const navMenu = document.getElementById("js-global-nav");
-
-//   if (!toggleBtn || !navMenu) return;
-
-//   toggleBtn.addEventListener("click", () => {
-//     const isOpen = navMenu.classList.toggle("is-open");
-//     // 開閉状態に応じて三角の向きとアクセシビリティ属性を切り替え
-//     toggleBtn.textContent = isOpen ? "△" : "▽";
-//     toggleBtn.setAttribute("aria-expanded", isOpen);
-//   });
-// }
 function initNavigationToggle() {
   const toggleBtn = document.getElementById("js-nav-toggle");
   const toggleImg = document.getElementById("js-nav-toggle-img");

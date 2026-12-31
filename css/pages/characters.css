@@ -80,10 +80,6 @@
   object-fit: contain;
 }
 
-/* .char-selector__arrow:hover {
-  border-bottom-color: var(--color-main-blue);
-} */
-
 /* --- Profileタブ内のレイアウト --- */
 .profile-panel {
   position: relative;
@@ -190,10 +186,6 @@
   object-fit: contain;
 }
 
-/* .image-modal__close:hover {
-  border-bottom-color: var(--color-main-blue);
-} */
-
 /* 画像と左右矢印の並び */
 .image-modal__viewer {
   display: flex;
@@ -215,10 +207,6 @@
   height: 24px;
   object-fit: contain;
 }
-
-/* .image-modal__nav:hover {
-  border-bottom-color: var(--color-main-blue);
-} */
 
 .image-modal__img-wrap {
   flex: 1;
